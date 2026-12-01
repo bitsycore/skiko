@@ -530,6 +530,9 @@ fun SkikoProjectContext.configureWindowsNativeTarget(
                 "/NOLOGO", "/DLL", "/ignore:4217",
                 "Advapi32.lib", "gdi32.lib", "Dwmapi.lib", "ole32.lib",
                 "Propsys.lib", "shcore.lib", "Shlwapi.lib", "user32.lib", "opengl32.lib",
+                // Skia m151+ partition_alloc calls timeGetTime (winmm) - same as
+                // upstream's JVM Windows link in createLinkJvmBindings.
+                "winmm.lib",
                 // Skia Direct3D backend (SK_DIRECT3D): D3D12SerializeRootSignature / D3DCompile.
                 "d3d12.lib", "d3dcompiler.lib", "dxgi.lib",
                 // ICU locale fns skiko's Kotlin binds directly via @SymbolName
