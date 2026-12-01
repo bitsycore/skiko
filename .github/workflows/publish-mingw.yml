@@ -21,7 +21,10 @@ permissions:
 
 jobs:
   publish:
-    runs-on: windows-latest
+    # Pinned like upstream's own Windows jobs: windows-latest moved to the
+    # windows-2025-vs2026 image, whose MSVC 14.52 STL rejects the runner's
+    # clang-cl (STL1000: expected Clang 22 or newer).
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
 
